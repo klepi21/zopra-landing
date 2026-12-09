@@ -2,17 +2,18 @@ import Head from 'next/head';
 import { useRef } from 'react';
 import styles from '../styles/Home.module.css';
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/zopra-%CF%8C%CE%BD%CE%BF%CE%BC%CE%B1-%CE%B6%CF%8E%CE%BF-%CF%80%CF%81%CE%AC%CE%B3%CE%BC%CE%B1/id6771102888';
+const APP_STORE_URL = 'https://apps.apple.com/gr/app/zopra-%CF%8C%CE%BD%CE%BF%CE%BC%CE%B1-%CE%B6%CF%8E%CE%BF-%CF%80%CF%81%CE%AC%CE%B3%CE%BC%CE%B1/id6771102888';
 const SITE_URL = 'https://zopra.app';
-const TITLE = 'ZOPRA — Όνομα Ζώο Πράγμα Online | Παιχνίδι Λέξεων με Φίλους';
+const TITLE = 'ZOPRA | Όνομα Ζώο Πράγμα online, παιχνίδι λέξεων με φίλους';
 const DESCRIPTION =
-  'ZOPRA: το κλασικό Όνομα Ζώο Πράγμα σε νέα ψηφιακή μορφή. Παίξε online με φίλους σε πραγματικό χρόνο, δημιούργησε δωμάτιο με κωδικό, ανέβα στην παγκόσμια κατάταξη. Δωρεάν για iOS.';
+  'ZOPRA: το κλασικό Όνομα Ζώο Πράγμα στο κινητό. Παίξε online με φίλους σε πραγματικό χρόνο, δοκίμασε το Καθημερινό Γράμμα και ανέβα στην κατάταξη. Δωρεάν για iPhone.';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@type': 'MobileApplication',
-  name: 'ZOPRA - Όνομα Ζώο Πράγμα',
+  name: 'ZOPRA: Όνομα Ζώο Πράγμα',
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', ratingCount: '18' },
   operatingSystem: 'iOS',
   applicationCategory: 'GameApplication',
   description: DESCRIPTION,
@@ -22,40 +23,34 @@ const STRUCTURED_DATA = {
   publisher: { '@type': 'Organization', name: 'ZOPRA', url: SITE_URL },
 };
 
+const FAQS = [
+  { q: 'Είναι δωρεάν το ZOPRA;', a: 'Ναι. Το κατεβάζεις και παίζεις χωρίς χρέωση και χωρίς συνδρομή.' },
+  { q: 'Πόσοι παίκτες μπορούν να παίξουν μαζί;', a: 'Έως 8 παίκτες σε κάθε δωμάτιο, ιδιωτικό ή δημόσιο. Χρειάζονται τουλάχιστον 2 για να ξεκινήσει ένα παιχνίδι.' },
+  { q: 'Τι είναι το Καθημερινό Γράμμα;', a: 'Κάθε μέρα όλοι οι παίκτες παίρνουν το ίδιο γράμμα και πέντε κατηγορίες. Έχεις ένα λεπτό και μία προσπάθεια. Παίζεις μόνος σου, όποτε θέλεις, και συγκρίνεις το σκορ σου με όλη την Ελλάδα.' },
+  { q: 'Πώς παίζω με την παρέα μου;', a: 'Πατάς «Με φίλους», φτιάχνεις δωμάτιο και στέλνεις τον κωδικό στην παρέα σου από το Viber, το WhatsApp ή όπου αλλού θέλεις.' },
+  { q: 'Ποιος αποφασίζει αν μια απάντηση μετράει;', a: 'Ένας αυτόματος έλεγχος κοιτάζει κάθε λέξη και μετά ψηφίζει η παρέα. Έτσι δεν υπάρχουν τσακωμοί για το αν η «Αβοκάντο» είναι φρούτο.' },
+  { q: 'Χρειάζεται λογαριασμός;', a: 'Ναι, για να κρατάμε το σκορ και την κατάταξή σου. Συνδέεσαι με Apple, Google ή email και διαλέγεις όνομα χρήστη. Παίρνει λιγότερο από ένα λεπτό.' },
+  { q: 'Υπάρχει έκδοση για Android;', a: 'Προς το παρόν το ZOPRA είναι διαθέσιμο μόνο για iPhone.' },
+];
+
 const FAQ_STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Είναι δωρεάν το ZOPRA;',
-      acceptedAnswer: { '@type': 'Answer', text: 'Ναι, το ZOPRA είναι 100% δωρεάν στο κατέβασμα και στην χρήση του.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Πόσοι παίκτες μπορούν να παίξουν μαζί;',
-      acceptedAnswer: { '@type': 'Answer', text: 'Μέχρι 8 παίκτες σε ένα δωμάτιο, ιδιωτικό ή δημόσιο.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Χρειάζεται λογαριασμός;',
-      acceptedAnswer: { '@type': 'Answer', text: 'Χρειάζεται μόνο ένα όνομα χρήστη — η εγγραφή παίρνει λιγότερο από ένα λεπτό.' },
-    },
-    {
-      '@type': 'Question',
-      name: 'Υπάρχει έκδοση για Android;',
-      acceptedAnswer: { '@type': 'Answer', text: 'Σύντομα! Αυτή τη στιγμή το ZOPRA είναι διαθέσιμο μόνο για iOS.' },
-    },
-  ],
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 
 const FEATURES = [
-  { icon: '⚡', title: 'Real-time Multiplayer', desc: 'Παίξε live με φίλους, χωρίς καθυστερήσεις, σε πραγματικό χρόνο.' },
+  { icon: '🔤', title: 'Καθημερινό Γράμμα', desc: 'Το ίδιο γράμμα για όλους κάθε μέρα. Κράτα το σερί σου και δες τη θέση σου.' },
+  { icon: '⚡', title: 'Ζωντανό παιχνίδι', desc: 'Παίξε live με φίλους, χωρίς καθυστερήσεις, σε πραγματικό χρόνο.' },
   { icon: '👥', title: 'Έως 8 Παίκτες', desc: 'Δημιούργησε δωμάτιο και κάλεσε μέχρι 8 άτομα ταυτόχρονα.' },
   { icon: '🌐', title: 'Δημόσια Παιχνίδια', desc: 'Μπες σε ανοιχτά δωμάτια και γνώρισε νέους παίκτες ανά τη χώρα.' },
   { icon: '🏆', title: 'Παγκόσμια Κατάταξη', desc: 'Σύγκρινε το σκορ σου με όλους τους παίκτες του ZOPRA.' },
   { icon: '⭐', title: 'Σύστημα Επιπέδων', desc: 'Ανέβα από Αρχάριος μέχρι Αθάνατος όσο μαζεύεις πόντους.' },
-  { icon: '🔔', title: 'Ειδοποιήσεις', desc: 'Μάθε αμέσως μόλις ανοίξει νέο δημόσιο παιχνίδι.' },
+  { icon: '🗳️', title: 'Ψηφίζει η παρέα', desc: 'Αυτόματος έλεγχος λέξεων και ψηφοφορία, για να μη χαλάει κανείς το παιχνίδι.' },
 ];
 
 // Generates an N-pointed star polygon for the decorative bursts
@@ -171,8 +166,8 @@ export default function Home() {
             <span className={styles.heroTitleAccent}>ποιος ξέρει λέξεις</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Όνομα, Ζώο, Πράγμα — online, με φίλους, σε πραγματικό χρόνο.
-            Ένα γράμμα, έξι κατηγορίες, 12 δευτερόλεπτα.
+            Όνομα, Ζώο, Πράγμα online, με φίλους, σε πραγματικό χρόνο.
+            Ένα γράμμα για όλους και λίγα δευτερόλεπτα για κάθε κατηγορία.
           </p>
 
           <a href={APP_STORE_URL} className={styles.storeBadge}>
@@ -184,14 +179,15 @@ export default function Home() {
           </a>
 
           <div className={styles.heroProof}>
-            <div className={styles.avatarStack}>
-              <span className={styles.avatarChip} style={{ background: '#FF4D4D' }}>🦉</span>
-              <span className={styles.avatarChip} style={{ background: '#00C2A8' }}>⚡</span>
-              <span className={styles.avatarChip} style={{ background: '#7C3AED' }}>🛡️</span>
+            <div className={styles.proofItem}>
+              <span className={styles.proofBig}>4,6 <span className={styles.proofStars}>★★★★★</span></span>
+              <span className={styles.proofText}>βαθμολογία στο App Store</span>
             </div>
-            <span className={styles.proofText}>
-              <span className={styles.proofTextBold}>100% Δωρεάν</span><br />Χωρίς συνδρομή
-            </span>
+            <div className={styles.proofDivider} />
+            <div className={styles.proofItem}>
+              <span className={styles.proofBig}>2.000+</span>
+              <span className={styles.proofText}>παίκτες έχουν ήδη μπει</span>
+            </div>
           </div>
         </div>
 
@@ -222,9 +218,9 @@ export default function Home() {
             Γράψε γρήγορα, σκέψου πρωτότυπα
           </h2>
           <p className={styles.aboutParagraph}>
-            Σε κάθε γύρο, ένα γράμμα επιλέγεται τυχαία και έχεις 12 δευτερόλεπτα να γράψεις
+            Σε κάθε γύρο κληρώνεται ένα γράμμα και έχεις λίγα δευτερόλεπτα να γράψεις
             μια λέξη για κάθε κατηγορία. Όσο πιο μοναδική η απάντησή σου, τόσο περισσότεροι
-            πόντοι. Μετά, όλοι ψηφίζουν ποιες απαντήσεις μετράνε.
+            πόντοι. Στο τέλος ψηφίζει η παρέα ποιες απαντήσεις μετράνε.
           </p>
           <a href={APP_STORE_URL} className={styles.pillBtn}>Δοκίμασέ το Δωρεάν</a>
         </div>
@@ -259,6 +255,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* DAILY LETTER */}
+      <section className={styles.dailySection} id="daily">
+        <div className={styles.dailyTile}>?</div>
+        <div className={styles.dailyText}>
+          <span className={styles.eyebrow}>Νέο στο ZOPRA</span>
+          <h2 className={`${styles.aboutTitle} ${styles.headlineFont}`}>Καθημερινό Γράμμα</h2>
+          <p className={styles.aboutParagraph}>
+            Κάθε μέρα όλη η Ελλάδα παίζει με το ίδιο γράμμα και τις ίδιες πέντε κατηγορίες.
+            Ένα λεπτό, μία προσπάθεια. Κράτα το σερί σου, δες σε ποια θέση βγήκες και στείλε
+            το αποτέλεσμα στην παρέα χωρίς να αποκαλύψεις τις λέξεις σου.
+          </p>
+          <div className={styles.shareMock}>
+            <div>ZOPRA, Καθημερινό Γράμμα</div>
+            <div>🟩🟩🟩⬛🟩  48 πόντοι</div>
+            <div>🔥 Σερί 6 ημερών</div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className={styles.faqSection} id="faq">
+        <span className={styles.eyebrow}>Συχνές ερωτήσεις</span>
+        <h2 className={`${styles.aboutTitle} ${styles.headlineFont}`}>Ό,τι θέλεις να ξέρεις</h2>
+        <div className={styles.faqList}>
+          {FAQS.map((f) => (
+            <details key={f.q} className={styles.faqItem}>
+              <summary className={styles.faqQ}>{f.q}</summary>
+              <p className={styles.faqA}>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* FINAL CTA */}
       <section className={styles.finalCta}>
         <DiagonalLines />
@@ -266,8 +295,8 @@ export default function Home() {
           Ξεκίνα τον πρώτο σου<br />γύρο σε ένα κλικ
         </h2>
         <p className={styles.finalCtaSubtitle}>
-          Κατέβασέ το δωρεάν, διάλεξε ένα όνομα χρήστη, και είσαι έτοιμος να παίξεις
-          με την παρέα σου σε λιγότερο από ένα λεπτό.
+          Κατέβασέ το δωρεάν, διάλεξε όνομα χρήστη και σε λιγότερο από ένα λεπτό
+          παίζεις με την παρέα σου.
         </p>
         <a href={APP_STORE_URL} className={styles.pillBtn}>Κατέβασέ το Δωρεάν</a>
 
@@ -291,12 +320,9 @@ export default function Home() {
       {/* FOOTER */}
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} Zopra</span>
-        <span className={styles.footerDivider}>·</span>
-        <a href="/privacy" className={styles.footerLink}>Privacy</a>
-        <span className={styles.footerDivider}>·</span>
-        <a href="/terms" className={styles.footerLink}>Terms</a>
-        <span className={styles.footerDivider}>·</span>
-        <a href="mailto:kolepidas@gmail.com" className={styles.footerLink}>Support</a>
+        <a href="/privacy" className={styles.footerLink}>Απόρρητο</a>
+        <a href="/terms" className={styles.footerLink}>Όροι χρήσης</a>
+        <a href="mailto:kolepidas@gmail.com" className={styles.footerLink}>Υποστήριξη</a>
       </footer>
     </div>
   );

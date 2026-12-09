@@ -194,7 +194,7 @@ export default function Home() {
         <div className={styles.heroImageWrap}>
           <div className={`${styles.phoneFrame} ${styles.phoneGlow}`}>
             <span className={styles.phoneFrameNotch} />
-            <img src="/screenshots/raw1.jpg" alt="ZOPRA αρχική οθόνη" width="590" height="1280" />
+            <img src="/screenshots/home.jpg" alt="ZOPRA αρχική οθόνη" width="590" height="1280" />
           </div>
         </div>
       </section>
@@ -205,11 +205,11 @@ export default function Home() {
           <Starburst size={90} color="#7C3AED" style={{ top: -20, left: -10 }} />
           <div className={`${styles.phoneFrame} ${styles.aboutPhoneBack}`}>
             <span className={styles.phoneFrameNotch} />
-            <img src="/screenshots/raw3.jpg" alt="ZOPRA σύστημα επιπέδων" width="590" height="1280" />
+            <img src="/screenshots/play.jpg" alt="ZOPRA ένα γράμμα για όλους" width="590" height="1280" />
           </div>
           <div className={`${styles.phoneFrame} ${styles.aboutPhoneFront}`}>
             <span className={styles.phoneFrameNotch} />
-            <img src="/screenshots/raw5.jpg" alt="ZOPRA λόμπι παιχνιδιού" width="590" height="1280" />
+            <img src="/screenshots/vote.jpg" alt="ZOPRA η παρέα ψηφίζει" width="590" height="1280" />
           </div>
         </div>
         <div className={styles.aboutText}>
@@ -304,15 +304,15 @@ export default function Home() {
           <Starburst size={70} color="#FFFFFF" style={{ position: 'absolute', left: '18%', top: 0 }} />
           <div className={`${styles.phoneFrame} ${styles.fannedPhone} ${styles.fannedPhoneLeft}`}>
             <span className={styles.phoneFrameNotch} />
-            <img src="/screenshots/raw4.jpg" alt="ZOPRA δημιουργία παιχνιδιού" width="590" height="1280" />
+            <img src="/screenshots/lobby.jpg" alt="ZOPRA δωμάτιο με φίλους" width="590" height="1280" />
           </div>
           <div className={`${styles.phoneFrame} ${styles.fannedPhone} ${styles.fannedPhoneCenter}`}>
             <span className={styles.phoneFrameNotch} />
-            <img src="/screenshots/raw1.jpg" alt="ZOPRA αρχική οθόνη" width="590" height="1280" />
+            <img src="/screenshots/winner.jpg" alt="ZOPRA τελική κατάταξη" width="590" height="1280" />
           </div>
           <div className={`${styles.phoneFrame} ${styles.fannedPhone} ${styles.fannedPhoneRight}`}>
             <span className={styles.phoneFrameNotch} />
-            <img src="/screenshots/raw2.jpg" alt="ZOPRA παγκόσμια κατάταξη" width="590" height="1280" />
+            <img src="/screenshots/daily.jpg" alt="ZOPRA Καθημερινό Γράμμα" width="590" height="1280" />
           </div>
         </div>
       </section>
